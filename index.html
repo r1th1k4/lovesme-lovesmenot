@@ -79,7 +79,12 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function build(){
   if(building)return;building=true;
   const first=cur<0;
-  if(first){cur=Math.floor(Math.random()*FLOWERS.length)}else{cur=next}
+  if(first){
+    // a different flower from the one you saw last time you opened the page
+    let last=-1;try{last=+localStorage.getItem('lmlmn-last');if(isNaN(last))last=-1}catch(e){}
+    do{cur=Math.floor(Math.random()*FLOWERS.length)}while(FLOWERS.length>1&&cur===last);
+  }else{cur=next}
+  try{localStorage.setItem('lmlmn-last',String(cur))}catch(e){}
   F=FLOWERS[cur];
   line.textContent='';again.style.visibility='hidden';
   step=Math.floor(Math.random()*(MAX_MISSING+1));pulled=0;done=false;
