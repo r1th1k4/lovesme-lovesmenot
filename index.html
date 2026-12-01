@@ -115,7 +115,7 @@ async function pull(){
     {transform:`translate(${dx}px,110dvh) rotate(${spin}deg)`}
   ],{duration:calm?1:2000,easing:'cubic-bezier(.4,0,.8,1)',fill:'forwards'});
   a.onfinish=()=>p.remove();
-  if(!left){done=true;setTimeout(()=>{line.textContent=yes?'she loves me.':'she loves me not.';again.style.visibility='visible'},calm?0:1100)}
+  if(!left){done=true;setTimeout(()=>{line.textContent=yes?'she loves me':'she loves me not';again.style.visibility='visible'},calm?0:1100)}
 }
 
 // any click plucks the next petal
